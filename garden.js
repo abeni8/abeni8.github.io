@@ -93,6 +93,48 @@
     octx.globalAlpha = 1;
   }
 
+  /* ---------- drifting petals (kept minimal) ---------- */
+  const petals = [];
+  const PETAL_COUNT = reduceMotion ? 0 : (W < 640 ? 5 : 9);
+  function newPetal(anywhere) {
+    return {
+      x: rand(W * 0.25, W * 1.1),
+      y: anywhere ? rand(-20, H) : rand(-60, -12),
+      size: rand(5, 9),
+      vx: rand(-0.22, -0.06), vy: rand(0.14, 0.3),
+      rot: rand(0, 6.28), spin: rand(-0.006, 0.006),
+      phase: rand(0, 6.28), sway: rand(0.25, 0.6),
+      alpha: rand(0.5, 0.8),
+    };
+  }
+  for (let i = 0; i < PETAL_COUNT; i++) petals.push(newPetal(true));
+
+  function drawPetals(dt, time) {
+    const night = document.documentElement.dataset.theme === 'dark';
+    for (let i = 0; i < petals.length; i++) {
+      const p = petals[i];
+      const f = dt * 60;
+      p.x += (p.vx + Math.sin(time * p.sway + p.phase) * 0.18) * f;
+      p.y += p.vy * f;
+      p.rot += p.spin * f;
+      if (p.y > H + 20 || p.x < -20) { petals[i] = newPetal(false); continue; }
+      const s = p.size;
+      octx.save();
+      octx.translate(p.x, p.y);
+      octx.rotate(p.rot);
+      octx.scale(1, 0.55 + 0.45 * Math.cos(time * p.sway * 1.6 + p.phase));   // slow tumble
+      octx.globalAlpha = p.alpha * (night ? 0.6 : 1);
+      octx.fillStyle = '#f5b5c1';
+      octx.beginPath();
+      octx.moveTo(0, -s);
+      octx.bezierCurveTo(s * 0.9, -s * 0.5, s * 0.7, s * 0.7, 0, s);
+      octx.bezierCurveTo(-s * 0.7, s * 0.7, -s * 0.9, -s * 0.5, 0, -s);
+      octx.fill();
+      octx.restore();
+    }
+    octx.globalAlpha = 1;
+  }
+
   /* ---------- ink bloom ---------- */
   const blooms = new Map();   // element -> bloom
 
@@ -192,6 +234,7 @@
     }
 
     drawPollen(dt, time);
+    drawPetals(dt, time);
     drawBlooms(dt, time);
     requestAnimationFrame(frame);
   }
