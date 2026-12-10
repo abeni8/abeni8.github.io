@@ -446,33 +446,22 @@ strong, b { font-weight: 500; }
   .is-lit .trail__lantern img { animation: none; }
 }
 
-/* ===== Lotus buttons: the whole button is a lotus on its lily pad, opening on hover ===== */
+/* ===== Lotus buttons: the flower animation comes from lotus-hover.css (49 painted frames);
+   here it is seated on a lily pad that carries the label ===== */
 .btn--lotus, .btn--lotus:hover {
   display: inline-flex; flex-direction: column; align-items: center; gap: 0;
   padding: 0; border: 0; background: none; box-shadow: none; transform: none; color: inherit;
+  --lotus-width: 156px; --lotus-gap: 0;
 }
-.btn__flower { position: relative; z-index: 1; display: block; width: 156px; pointer-events: none; }
-.btn__flower svg { display: block; width: 100%; height: auto; overflow: visible; }
-/* the flower is built from separate petals hinged at the base. closed, they stand together as a bud;
-   on hover each one swings out to its own angle, so the flower really opens rather than swapping pictures */
-.petal {
-  transform-box: fill-box; transform-origin: 50% 100%;
-  transform: rotate(var(--shut)) scale(1.5, .9);
-  transition: transform 1.1s cubic-bezier(.3,.05,.2,1) var(--wait, 0s);
-  fill: url(#petal-wash); stroke: #ee9aa0; stroke-opacity: .55; stroke-width: .9;
-}
-.btn--lotus:hover .petal, .btn--lotus:focus-visible .petal { transform: rotate(var(--open)) scale(1, 1); }
-.seed { fill: #e0a83a; opacity: 0; transition: opacity .35s ease; }
-.btn--lotus:hover .seed, .btn--lotus:focus-visible .seed { opacity: 1; transition: opacity .5s ease .55s; }
+.btn--lotus::before { position: relative; z-index: 1; }
 .btn__pad {
-  margin-top: -16px; padding: 24px 40px 18px; border-radius: 50%;
+  margin-top: -28px; padding: 24px 40px 18px; border-radius: 50%;
   background: radial-gradient(ellipse at 50% 30%, #a9bd93, #94ad80);
   color: #24382d; letter-spacing: .08em;
   transition: filter .3s ease;
 }
 .btn--lotus:hover .btn__pad { filter: brightness(1.04); }
 :root[data-theme="dark"] .btn__pad { background: radial-gradient(ellipse at 50% 30%, #8fa67d, #7b936c); color: #17251d; }
-:root[data-theme="dark"] .btn__flower { filter: brightness(.94); }
 
 /* ===== Cat asleep in a lotus, beside the contact links ===== */
 .portfolio-panel { position: relative; }
@@ -480,4 +469,4 @@ strong, b { font-weight: 500; }
   width: clamp(96px, 14vw, 150px); height: auto;
   transform-origin: 50% 100%; animation: nap-breathe 5s ease-in-out infinite; }
 @keyframes nap-breathe { 0%,100% { transform: scale(1,1); } 45%,60% { transform: scale(1.008,1.025); } }
-@media (prefers-reduced-motion: reduce) { .nap { animation: none; } .petal, .seed { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nap { animation: none; } }
