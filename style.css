@@ -379,3 +379,7 @@ strong, b { font-weight: 500; }
 .card--link:hover, .entry--link:hover { border-color: var(--brand-2); }
 .typewriter { border-right-color: var(--brand-2); }
 .avatar { border-color: var(--accent-wash); }
+
+/* short first-person introduction on the about page */
+.lede { max-width: 58ch; margin: 8px auto 0; color: var(--text); }
+.lede p { margin: 0 0 12px; }
