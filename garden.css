@@ -88,6 +88,10 @@ body {
 .night-sky {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   opacity: 0; transition: opacity 1.4s ease;
+}
+/* the stars twinkle on their own layer, so the moon keeps its own slower rhythm */
+.night-sky::before {
+  content: ""; position: absolute; inset: 0;
   background:
     radial-gradient(circle at 8% 12%, #fff8dc 0 1.2px, transparent 2px),
     radial-gradient(circle at 22% 30%, #fff8dc 0 1px, transparent 1.8px),
@@ -105,9 +109,21 @@ body {
 @keyframes twinkle { from { filter: brightness(.75); } to { filter: brightness(1.15); } }
 .moon {
   position: absolute; top: 9vh; left: 11vw;
-  width: clamp(54px, 7vw, 100px); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 40% 38%, #fffaf0, #f6e8c4 70%);
-  box-shadow: 0 0 40px 10px rgba(255, 240, 200, .35), 0 0 120px 40px rgba(255, 240, 200, .14);
+  width: clamp(54px, 7vw, 100px); aspect-ratio: 1;
+  transform: rotate(-20deg);
+  filter: drop-shadow(0 0 12px rgba(255, 240, 200, .55)) drop-shadow(0 0 46px rgba(255, 240, 200, .28));
+  animation: moon-glow 16s ease-in-out infinite alternate;
+}
+@keyframes moon-glow {
+  from { filter: brightness(.94) drop-shadow(0 0 10px rgba(255, 240, 200, .42)) drop-shadow(0 0 40px rgba(255, 240, 200, .2)); }
+  to   { filter: brightness(1.05) drop-shadow(0 0 14px rgba(255, 240, 200, .62)) drop-shadow(0 0 52px rgba(255, 240, 200, .32)); }
+}
+/* a crescent: a full disc with a second, offset disc cut out of it */
+.moon::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 30% 40%, #fffaf0, #f6e8c4 70%);
+  -webkit-mask-image: radial-gradient(circle closest-side at 66% 42%, transparent 0 128%, #000 133%);
+          mask-image: radial-gradient(circle closest-side at 66% 42%, transparent 0 128%, #000 133%);
 }
 
 /* ---- effect canvases ---- */
@@ -301,5 +317,5 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .obj img, .intro > *, .water__img, .mist, .bough { animation: none !important; transition: none; }
+  .obj img, .intro > *, .water__img, .mist, .bough, .moon, .night-sky::before { animation: none !important; transition: none; }
 }
