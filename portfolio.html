@@ -4,6 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Abeni Liu — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Imperial+Script&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}</script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -12,7 +16,8 @@
   <header class="site-header">
     <nav class="nav container">
       <div class="nav-links">
-        <a href="/">Home</a>
+        <a href="index.html">Garden</a>
+        <a href="about.html">About</a>
         <a href="portfolio.html" aria-current="page">Portfolio</a>
         <div class="toggle">
           <button id="themeBtn" class="toggle-btn" aria-pressed="false">
@@ -273,8 +278,7 @@
       btn.setAttribute('aria-pressed', theme === 'dark');
     }
     const initial =
-      localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     applyTheme(initial);
     btn?.addEventListener('click', () => {
       applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');

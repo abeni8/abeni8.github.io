@@ -5,16 +5,17 @@
 /* ---- Root Variables (Light) ---- */
 :root {
   /* brand */
-  --brand: #2e2b32;          
-  --brand-2: #f8f0dd;        
+  --brand: #2f4a3c;          /* deep ink green */
+  --brand-2: #d9788f;        /* blossom pink */
+  --accent-wash: #f7dfe3;
 
-  /* light theme */
-  --bg: #f4f2e9;
-  --surface: #fffef8;
-  --text: #0b1220;
-  --muted: #5b6472;
-  --border: #e6e7ec;
-  --shadow: 0 10px 25px rgba(0,0,0,0.06);
+  /* light theme: cream rice paper */
+  --bg: #fbf0e0;
+  --surface: #fdf7ec;
+  --text: #2f4a3c;
+  --muted: #5f7a6b;
+  --border: #ecdfc9;
+  --shadow: 0 10px 25px rgba(47,74,60,0.08);
 
   /* sizing */
   --radius: 16px;
@@ -22,8 +23,9 @@
   --pad: clamp(16px, 1.5vw, 24px);
 
   /* typography (fluid) */
-  --font: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --fs-hero: clamp(28px, 5vw, 56px);
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fs-hero: clamp(44px, 7vw, 84px);
   --fs-h1: clamp(24px, 3.2vw, 40px);
   --fs-h2: clamp(20px, 2.6vw, 28px);
   --fs-body: clamp(16px, 1.4vw, 18px);
@@ -36,25 +38,17 @@
 
 /* ---- Dark Theme Variables ---- */
 :root[data-theme="dark"] {
-  --bg: #030920;
-  --surface: #03091e;
-  --text: #f5f7fb;
-  --muted: #b4bccb;
-  --border: #232a3a;
+  --brand: #f4aebc;
+  --brand-2: #f4aebc;
+  --accent-wash: rgba(244,174,188,0.16);
+  --bg: #18213b;
+  --surface: #1f2a49;
+  --text: #f3ecd8;
+  --muted: #b9c6c4;
+  --border: #33405f;
   --shadow: 0 10px 25px rgba(0,0,0,0.45);
 }
 
-/* Auto-match system theme by default */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #0c1118;
-    --surface: #121826;
-    --text: #f5f7fb;
-    --muted: #b4bccb;
-    --border: #232a3a;
-    --shadow: 0 10px 25px rgba(0,0,0,0.45);
-  }
-}
 
 /* ---- Global Resets ---- */
 *,
@@ -72,7 +66,9 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: var(--fs-body);
+  font-weight: 300;
   line-height: 1.6;
+  transition: background-color .6s ease, color .6s ease;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -80,7 +76,7 @@ body {
 img, svg, video { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
-::selection { background: rgba(59,130,246,0.25); }
+::selection { background: rgba(217,120,143,0.28); }
 
 /* ---- Layout ---- */
 .container {
@@ -91,7 +87,7 @@ button { font: inherit; cursor: pointer; }
 }
 
 .section {
-  padding: clamp(24px, 4vw, 48px) 0;
+  padding-block: clamp(24px, 4vw, 48px);
 }
 
 .surface {
@@ -166,9 +162,9 @@ button { font: inherit; cursor: pointer; }
 
 .hero__title {
   font-size: var(--fs-hero);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
@@ -218,7 +214,7 @@ button { font: inherit; cursor: pointer; }
 .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 .btn--primary {
   background: var(--brand);
-  color: #fff;
+  color: var(--bg);
   border: 1px solid color-mix(in oklab, var(--brand), black 8%);
 }
 .btn--ghost {
@@ -362,55 +358,24 @@ body {
   background-image: url("assets/bg/leaf-left.svg"), url("assets/bg/leaf-right.svg");
 }
 
-/* --- DARK THEME --- */
-:root[data-theme="dark"] .sky {
-  position: fixed;
-  inset: 0;
-  z-index: -1;           /* behind everything */
-  pointer-events: none;  /* never blocks clicks */
-  background-color: #1f1e25; /* dark base for space */
+/* ===== Garden theme: fonts and accents ===== */
+h1, h2, h3, .hero__title, .section__title, .entry__title, .card h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
 }
-
-/* Soft glowing moon in the upper-right */
-:root[data-theme="dark"] .sky::after {
-  content: "";
-  position: absolute;
-  top: 40px;
-  right: 24px;
-  width: clamp(80px, 12vw, 140px);
-  height: clamp(80px, 12vw, 140px);
-  border-radius: 50%;
-  /* two glows + bright core */
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255,243,204,0.95) 0 58%, rgba(255,243,204,0) 62%),
-    radial-gradient(circle at 50% 50%, rgba(255,230,140,0.45) 0 70%, rgba(255,230,140,0) 75%),
-    radial-gradient(circle at 60% 40%, #ffe6a0 0 52%, #ffe6a0 52%); /* body */
-  filter: drop-shadow(0 0 24px rgba(255,230,140,0.35))
-          drop-shadow(0 0 48px rgba(255,230,140,0.2));
-  opacity: 0.95;
+.section__title { font-size: clamp(30px, 3.6vw, 46px); }
+strong, b { font-weight: 500; }
+.nav a, .badge, .chip, .btn { letter-spacing: .06em; text-transform: lowercase; }
+.meta, .entry__meta, .entry__tags { letter-spacing: .04em; }
+.nav a[aria-current="page"] { color: var(--brand-2); }
+.nav a:hover, .badge:hover, .chip:hover { color: var(--brand-2); background: var(--accent-wash); }
+.badge, .chip { transition: background .25s ease, color .25s ease; }
+.chip {
+  display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 14px;
 }
-
-/* A handful of bigger, soft yellow "bubbly" stars that float a bit */
-:root[data-theme="dark"] .sky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle, rgba(255,236,170,0.9) 0 3px, transparent 4px) 12% 35% / auto no-repeat,
-    radial-gradient(circle, rgba(255,236,170,0.8) 0 4px, transparent 5px) 32% 72% / auto no-repeat,
-    radial-gradient(circle, rgba(255,236,170,0.85) 0 5px, transparent 6px) 68% 22% / auto no-repeat,
-    radial-gradient(circle, rgba(255,236,170,0.8) 0 4px, transparent 5px) 82% 64% / auto no-repeat;
-  animation: float-slow 14s ease-in-out infinite alternate;
-  opacity: 0.9;
-  pointer-events: none;
-}
-
-/* Gentle motion + slight twinkle */
-@keyframes float-slow {
-  from { transform: translateY(0px); }
-  to   { transform: translateY(8px); }
-}
-@keyframes twinkle {
-  0%, 100% { filter: brightness(1); }
-  50%      { filter: brightness(1.08); }
-}
+.card--link:hover, .entry--link:hover { border-color: var(--brand-2); }
+.typewriter { border-right-color: var(--brand-2); }
+.avatar { border-color: var(--accent-wash); }

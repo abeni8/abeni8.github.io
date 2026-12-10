@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abeni Liu — About</title>
+  <meta name="description" content="Abeni Liu" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Imperial+Script&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}</script>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Optional favicon
+  <link rel="icon" href="assets/images/favicon.png" />
+  -->
+</head>
+
+<body>
+  <!-- ===== Header / Nav ===== -->
+  <header class="site-header">
+    <nav class="nav container">
+      <div class="nav-links">
+        <a href="index.html">Garden</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <div class="toggle">
+          <button id="themeBtn" class="toggle-btn" aria-pressed="false">
+            <span id="themeLabel" aria-hidden="true">🌙</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <main>
+    <section class="section hero container">
+      <div class="avatar">
+        <!-- Replace with your own image -->
+        <img src="assets/avatar.png" alt="Abeni Liu avatar" />
+      </div>
+
+      <h1 class="hero__title">Abeni Liu</h1>
+
+      <!-- Adjust --typewriter-chars to the character count of the text below -->
+      <p class="hero__tagline">
+        <span class="typewriter" style="--typewriter-chars: 36;">
+          computational biology × thoughtful software
+        </span>
+      </p>
+
+      <div class="mt-3 center">
+        <a href="#projects" class="btn btn--primary">See Projects</a>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section container">
+      <h2 class="section__title">Projects</h2>
+      <p class="section__desc">A few things I’ve built recently</p>
+
+      <div class="grid grid--3">
+        <a href="https://sleepmask.github.io/somniguard.github.io/" target="_blank" rel="noopener" class="card card--link">
+          <h3>Sleep-Mask Dashboard</h3>
+          <p>Django + React + MQTT to visualize biosensor streams and sleep metrics.</p>
+          <span class="meta">Python • React • PostgreSQL</span>
+        </a>
+
+        <article class="card">
+          <h3>River Routing Model</h3>
+          <p>Data assimilation for river networks; dynamic maps and discharge estimates.</p>
+          <span class="meta">Python • NumPy • Kalman Filter</span>
+        </article>
+
+        <article class="card">
+          <h3>Integrative Conservation Clinic</h3>
+          <p>Helped develop web platform to connect conservationists with global networks.</p>
+          <span class="meta">HTML • CSS • Bootstrap</span>
+        </article>
+      </div>
+
+      <div class="center mt-3">
+        <a class="btn" href="portfolio.html">View full portfolio</a>
+      </div>
+    </section>
+
+    <!-- ===== Contact / Social ===== -->
+    <section class="section container">
+      <h2 class="section__title">Contact</h2>
+      <p class="section__desc">Reach out about research, software, or collaborations!</p>
+
+      <div class="contact-row">
+        <!-- Replace with your actual links -->
+        <a class="badge" href="mailto:">Email</a>
+        <a class="badge" href="https://github.com/abeni8" target="_blank" rel="noopener">GitHub</a>
+        <a class="badge" href="https://www.linkedin.com/in/abeniliu" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Abeni Liu. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- ===== Theme + little helpers ===== -->
+  <script>
+  const root = document.documentElement;
+  const btn  = document.getElementById('themeBtn');
+  const lab  = document.getElementById('themeLabel');
+
+  // Apply theme + set button label to the *target* state
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    localStorage.setItem('theme', theme);
+    lab.textContent = theme === 'dark' ? '☀️' : '🌙';
+    btn.setAttribute('aria-pressed', theme === 'dark');
+  }
+
+  // initial theme: saved → system → light
+  const initial =
+    localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+
+  applyTheme(initial);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  btn?.addEventListener('click', () => {
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+</script>
+
+</body>
+</html>
