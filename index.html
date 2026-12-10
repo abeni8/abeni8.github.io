@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Abeni Liu</title>
-  <meta name="description" content="hi, i'm abeni. welcome to my garden." />
+  <meta name="description" content="hi, i'm abeni. welcome to my little garden." />
   <meta name="theme-color" content="#fbf0e0" />
   <script>
     // night mode: remembered choice, otherwise day
@@ -12,26 +12,31 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&family=Imperial+Script&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="garden.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E5%B0%8F%E8%8A%B1%E5%9B%AD&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="garden.css?v=14" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 </head>
 <body>
   <main class="garden" data-fx="ink">
     <!-- 1. the painting -->
-    <div class="garden__bg" aria-hidden="true"></div>
+    <div class="garden__bg" aria-hidden="true"><div class="mist"></div><div class="water"><div class="water__img"></div></div></div>
     <div class="night-sky" aria-hidden="true"><span class="moon"></span></div>
 
     <!-- 2. ink bloom is painted here, under the objects -->
     <canvas class="fx fx--under" aria-hidden="true"></canvas>
 
-    <!-- 3. decoration (not clickable) -->
-    <img class="branch" src="assets/garden/branch.png" alt="" aria-hidden="true" />
+    <!-- 3. the branch and the lantern hanging from it sway together -->
+    <div class="bough">
+      <img class="branch" src="assets/garden/branch.png" alt="" aria-hidden="true" />
+      <a class="obj obj--lantern" href="about.html" data-tint="236,150,170" data-tint-night="255,196,120" data-strength-night="1.5">
+        <img src="assets/garden/lantern.png" alt="" />
+        <span class="caption">about <span class="arrow">↗</span></span>
+      </a>
+    </div>
 
-    <!-- 4. the clickable objects -->
-    <a class="obj obj--lantern" href="about.html" data-tint="236,150,170" data-tint-night="255,196,120" data-strength-night="1.5">
-      <img src="assets/garden/lantern.png" alt="" />
-      <span class="caption">about <span class="arrow">↗</span></span>
-    </a>
+    <!-- 4. the other clickable objects -->
 
     <a class="obj obj--lotus" href="portfolio.html" data-tint="120,170,140" data-tint-night="150,215,195" data-strength-night="0.55">
       <img src="assets/garden/lotus.png" alt="" />
@@ -51,7 +56,8 @@
     <!-- 5. the intro -->
     <div class="intro">
       <h1><span class="intro__hi">hi, i’m</span> <span class="intro__name">abeni</span></h1>
-      <p class="intro__sub">welcome to my <span class="script">garden</span></p>
+      <p class="intro__sub">welcome to my <span class="intro__word">little garden</span></p>
+      <p class="intro__hanzi" lang="zh-Hans"><span class="intro__hanzi-chars">小花园</span><span class="intro__hanzi-pinyin" lang="zh-Latn">xiǎo huā yuán</span></p>
     </div>
 
     <!-- day / night switch -->
@@ -64,6 +70,6 @@
     <canvas class="fx fx--over" aria-hidden="true"></canvas>
   </main>
 
-  <script src="garden.js"></script>
+  <script src="garden.js?v=14"></script>
 </body>
 </html>

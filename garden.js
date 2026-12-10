@@ -95,11 +95,17 @@
 
   /* ---------- drifting petals (kept minimal) ---------- */
   const petals = [];
+  const branchEl = document.querySelector('.branch');
   const PETAL_COUNT = reduceMotion ? 0 : (W < 640 ? 5 : 9);
   function newPetal(anywhere) {
+    // new petals let go from somewhere among the blossoms on the branch
+    const br = branchEl ? branchEl.getBoundingClientRect() : null;
+    const gr = garden.getBoundingClientRect();
+    const fromBranch = !anywhere && br && br.width > 0;
     return {
-      x: rand(W * 0.25, W * 1.1),
-      y: anywhere ? rand(-20, H) : rand(-60, -12),
+      x: fromBranch ? br.left - gr.left + rand(0.08, 0.92) * br.width : rand(W * 0.25, W * 1.1),
+      y: fromBranch ? br.top - gr.top + rand(0.25, 0.8) * br.height : rand(-20, H),
+      age: anywhere ? 2 : 0,
       size: rand(5, 9),
       vx: rand(-0.22, -0.06), vy: rand(0.14, 0.3),
       rot: rand(0, 6.28), spin: rand(-0.006, 0.006),
@@ -117,13 +123,14 @@
       p.x += (p.vx + Math.sin(time * p.sway + p.phase) * 0.18) * f;
       p.y += p.vy * f;
       p.rot += p.spin * f;
+      p.age += dt;
       if (p.y > H + 20 || p.x < -20) { petals[i] = newPetal(false); continue; }
       const s = p.size;
       octx.save();
       octx.translate(p.x, p.y);
       octx.rotate(p.rot);
       octx.scale(1, 0.55 + 0.45 * Math.cos(time * p.sway * 1.6 + p.phase));   // slow tumble
-      octx.globalAlpha = p.alpha * (night ? 0.6 : 1);
+      octx.globalAlpha = p.alpha * (night ? 0.6 : 1) * Math.min(1, p.age / 1.2);   // fade in as it lets go
       octx.fillStyle = '#f5b5c1';
       octx.beginPath();
       octx.moveTo(0, -s);
@@ -133,6 +140,64 @@
       octx.restore();
     }
     octx.globalAlpha = 1;
+  }
+
+  /* ---------- water glints: faint lines of light that drift across the pond ---------- */
+  const glints = [];
+  const GLINT_COUNT = reduceMotion ? 0 : (W < 640 ? 8 : 14);
+  for (let i = 0; i < GLINT_COUNT; i++) {
+    glints.push({ u: Math.random(), v: 0.12 + 0.8 * Math.random(), len: rand(60, 170), speed: rand(6, 14) * (Math.random() < 0.5 ? -1 : 1), phase: rand(0, 6.28), period: rand(5, 8) });
+  }
+  function drawGlints(dt, time) {
+    const night = document.documentElement.dataset.theme === 'dark';
+    const horizon = H / 2 + 0.166 * Math.max(H, W * 0.5625);
+    const depth = H - horizon;
+    if (depth < 40) return;
+    uctx.lineCap = 'round';
+    for (const g of glints) {
+      g.u += (g.speed * dt) / W;
+      if (g.u > 1.1) g.u = -0.1; else if (g.u < -0.1) g.u = 1.1;
+      const pulse = Math.max(0, Math.sin((time / g.period) * 6.2832 + g.phase));
+      const a = pulse * (night ? 0.4 : 0.85);
+      if (a < 0.01) continue;
+      const x = g.u * W, y = horizon + g.v * depth;
+      const len = g.len * (0.5 + g.v);                       // longer when nearer the viewer
+      uctx.strokeStyle = night ? `rgba(190,215,255,${a})` : `rgba(255,255,255,${a})`;
+      uctx.lineWidth = 3 + g.v * 4;
+      uctx.beginPath(); uctx.moveTo(x - len / 2, y); uctx.lineTo(x + len / 2, y); uctx.stroke();
+    }
+  }
+
+  /* ---------- pond ripples: now and then a soft ring opens on the water ---------- */
+  const ripples = [];
+  let nextRipple = 1.5;
+  function drawRipples(dt, time) {
+    if (reduceMotion) return;
+    const night = document.documentElement.dataset.theme === 'dark';
+    const horizon = H / 2 + 0.166 * Math.max(H, W * 0.5625);
+    const depth = H - horizon;
+    if (depth < 60) return;
+    nextRipple -= dt;
+    if (nextRipple <= 0 && ripples.length < 3) {
+      const v = rand(0.25, 0.9);
+      ripples.push({ x: rand(0.08, 0.92) * W, y: horizon + v * depth, max: rand(45, 80) * (0.6 + v), t: 0, life: rand(4.5, 6.5) });
+      nextRipple = rand(2.2, 4.5);
+    }
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      r.t += dt;
+      const k = r.t / r.life;
+      if (k >= 1) { ripples.splice(i, 1); continue; }
+      for (let ring = 0; ring < 2; ring++) {
+        const kk = k - ring * 0.18;
+        if (kk <= 0) continue;
+        const rx = r.max * (1 - (1 - kk) ** 2);
+        const a = Math.sin(Math.min(1, kk) * Math.PI) * (night ? 0.32 : 0.7) * (ring ? 0.6 : 1);
+        uctx.strokeStyle = night ? `rgba(190,215,255,${a})` : `rgba(255,255,255,${a})`;
+        uctx.lineWidth = 3;
+        uctx.beginPath(); uctx.ellipse(r.x, r.y, rx, rx * 0.26, 0, 0, 6.2832); uctx.stroke();
+      }
+    }
   }
 
   /* ---------- ink bloom ---------- */
@@ -236,6 +301,8 @@
     drawPollen(dt, time);
     drawPetals(dt, time);
     drawBlooms(dt, time);
+    drawGlints(dt, time);
+    drawRipples(dt, time);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

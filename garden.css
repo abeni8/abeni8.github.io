@@ -7,7 +7,7 @@
   --butter: #f1d486;
   --serif: "Instrument Serif", Georgia, serif;
   --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --script: "Imperial Script", cursive;
+  --brush: "Ma Shan Zheng", "Kaiti SC", "STKaiti", serif;
 }
 
 :root[data-theme="dark"] {
@@ -44,6 +44,38 @@ body {
   background: var(--paper) url("assets/garden/background.jpg") center / cover no-repeat;
   z-index: 0;
 }
+
+/* the pond: a second copy of the painting, clipped to the water, that drifts very slightly */
+.garden { --horizon: calc(50% + 0.166 * max(100vh, 56.25vw)); }
+.water {
+  position: absolute; left: 0; right: 0; bottom: 0; top: var(--horizon);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+}
+.water__img {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 100vh; height: 100dvh;
+  background: url("assets/garden/background.jpg") center / cover no-repeat;
+  transform-origin: 50% 100%;
+  animation: water-drift 11s ease-in-out infinite alternate;
+}
+@keyframes water-drift {
+  from { transform: translateX(-6px) scaleY(1); }
+  to   { transform: translateX(6px) scaleY(1.012); }
+}
+
+/* a band of mist that drifts slowly along the foot of the mountains */
+.mist {
+  position: absolute; left: -30%; width: 160%;
+  top: calc(var(--horizon) - 26vh); height: 22vh;
+  background:
+    radial-gradient(ellipse 22% 46% at 18% 55%, rgba(253, 246, 234, .85), transparent 70%),
+    radial-gradient(ellipse 26% 40% at 47% 45%, rgba(253, 246, 234, .7), transparent 70%),
+    radial-gradient(ellipse 20% 50% at 78% 60%, rgba(253, 246, 234, .8), transparent 70%);
+  filter: blur(10px);
+  animation: mist-drift 46s ease-in-out infinite alternate;
+}
+@keyframes mist-drift { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
 
 /* night falls: a deep blue wash is multiplied over the painting */
 .garden__bg::after {
@@ -91,6 +123,14 @@ body {
   width: var(--bw);
   pointer-events: none; user-select: none;
 }
+/* the bough carries the branch and the lantern, so they move as one */
+.bough {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  transform-origin: 100% 0;
+  animation: branch-sway 6s ease-in-out infinite alternate;
+}
+.bough .obj { pointer-events: auto; }
+@keyframes branch-sway { from { transform: rotate(-.5deg); } to { transform: rotate(.5deg); } }
 
 /* ---- clickable objects ---- */
 .garden { --dim: brightness(1); }
@@ -117,13 +157,12 @@ body {
 
 /* lantern: hangs from the branch, sways and glows */
 .obj--lantern {
-  top: calc(var(--bw) * .185);
+  top: calc(var(--bw) * .22);
   right: calc(var(--bw) * .69 - var(--lw) / 2);
   width: var(--lw);
 }
-.obj--lantern img { transform-origin: 50% 0; animation: sway 7s ease-in-out infinite; }
+.obj--lantern img { transform-origin: 50% 0; animation: sway 6s ease-in-out .5s infinite alternate; }
 .obj--lantern:hover img, .obj--lantern:focus-visible img {
-  animation-duration: 2.6s;
   filter: drop-shadow(0 0 22px rgba(255, 226, 150, .95)) brightness(1.05);
 }
 /* at night the lantern is the light in the garden */
@@ -133,7 +172,7 @@ body {
 :root[data-theme="dark"] .obj--lantern:hover img, :root[data-theme="dark"] .obj--lantern:focus-visible img {
   filter: brightness(1.04) drop-shadow(0 0 18px rgba(255, 224, 150, .8)) drop-shadow(0 0 60px rgba(255, 196, 120, .45));
 }
-@keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes sway { from { transform: rotate(1.4deg); } to { transform: rotate(-1.4deg); } }
 
 /* lotus: rises and opens a little */
 .obj--lotus {
@@ -141,9 +180,11 @@ body {
   bottom: clamp(18px, 7vh, 80px);
   width: clamp(190px, 25vw, 390px);
 }
-.obj--lotus img { transform-origin: 50% 100%; }
+.obj--lotus { transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.obj--lotus img { transform-origin: 50% 100%; animation: lotus-sway 6.5s ease-in-out infinite alternate; }
+@keyframes lotus-sway { from { transform: skewX(-1.8deg); } to { transform: skewX(1.8deg); } }
+.obj--lotus:hover, .obj--lotus:focus-visible { transform: scale(1.04); }
 .obj--lotus:hover img, .obj--lotus:focus-visible img {
-  transform: scale(1.045) rotate(-1.2deg);
   filter: var(--dim) drop-shadow(0 10px 24px rgba(217, 120, 143, .35));
 }
 
@@ -153,12 +194,11 @@ body {
   bottom: clamp(20px, 7vh, 84px);
   width: clamp(150px, 17vw, 270px);
 }
-.obj--cat img { transform-origin: 50% 100%; animation: breathe 4.5s ease-in-out infinite; }
+.obj--cat img { transform-origin: 50% 100%; animation: breathe 5s ease-in-out infinite; }
 .obj--cat:hover img, .obj--cat:focus-visible img {
-  animation-duration: 2.2s;
   filter: var(--dim) drop-shadow(0 4px 16px rgba(255, 255, 255, .95));
 }
-@keyframes breathe { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.035); } }
+@keyframes breathe { 0%,100% { transform: scale(1, 1); } 45%,55% { transform: scale(1.01, 1.042); } }
 
 /* ---- captions ---- */
 .caption {
@@ -236,21 +276,30 @@ body {
   margin: .5em 0 0; font-size: clamp(15px, 1.5vw, 20px); letter-spacing: .12em; color: var(--ink-soft);
   text-shadow: 0 0 14px var(--paper), 0 0 6px var(--paper);
 }
-.script { font-family: var(--script); font-size: 2.3em; letter-spacing: 0; color: var(--blossom); vertical-align: -.12em; margin-left: .08em; }
+.intro__word { font-family: var(--serif); font-style: italic; font-size: 1.6em; letter-spacing: 0; color: var(--blossom); vertical-align: -.04em; margin-left: .1em; }
+.intro__hanzi { margin: .55em 0 0; display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.intro__hanzi-chars { font-family: var(--brush); font-size: clamp(30px, 3.4vw, 46px); color: var(--blossom); letter-spacing: .12em; margin-right: -.12em; text-shadow: 0 0 14px var(--paper), 0 0 6px var(--paper); }
+.intro__hanzi-pinyin { margin-top: .5em; font-size: clamp(11px, .95vw, 14px); letter-spacing: .3em; margin-right: -.3em; color: var(--ink-soft); text-shadow: 0 0 10px var(--paper), 0 0 5px var(--paper); }
 
 .intro > * { animation: reveal 1.6s cubic-bezier(.2,.7,.2,1) both; }
 .intro__sub { animation-delay: .35s; }
+.intro__hanzi { animation-delay: .7s; }
 @keyframes reveal { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+
+/* ---- tall, narrow windows (tablets): keep the name clear of the lantern ---- */
+@media (max-aspect-ratio: 4/5) and (min-width: 641px) {
+  .intro { top: 51%; }
+}
 
 /* ---- small screens ---- */
 @media (max-width: 640px) {
-  .intro { top: 42%; }
-  .garden { --bw: 64vw; --lw: 15vw; }
+  .intro { top: 44%; }
+  .garden { --bw: min(64vw, 34vh); --lw: min(15vw, 7.6vh); }
   .obj--lotus { width: 44vw; left: 3vw; bottom: 34px; }
   .obj--cat { right: 4vw; bottom: 34px; width: 40vw; }
   .socials { right: 4vw; bottom: calc(34px + 40vw * .54 + 46px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .obj img, .intro > * { animation: none !important; transition: none; }
+  .obj img, .intro > *, .water__img, .mist, .bough { animation: none !important; transition: none; }
 }
